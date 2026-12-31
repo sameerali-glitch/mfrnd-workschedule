@@ -13,12 +13,43 @@ type ActiveView = 'staff' | 'overlap';
 export default function App() {
   const [activeView, setActiveView] = useState<ActiveView>('staff');
   const [selectedStaff, setSelectedStaff] = useState<string>(STAFF_NAMES[0]);
-  const [firstStaff, setFirstStaff] = useState<string>(STAFF_NAMES[0]);
-  const [secondStaff, setSecondStaff] = useState<string>(STAFF_NAMES[3]);
+  const [selectedOverlapStaff, setSelectedOverlapStaff] = useState<string[]>([
+    STAFF_NAMES[0],
+    STAFF_NAMES[3],
+  ]);
 
-  const handleSwapStaff = () => {
-    setFirstStaff(secondStaff);
-    setSecondStaff(firstStaff);
+  const handleChangeOverlapStaff = (index: number, name: string) => {
+    setSelectedOverlapStaff((prev) =>
+      prev.map((current, i) => (i === index ? name : current)),
+    );
+  };
+
+  const handleSwapOverlapStaff = () => {
+    setSelectedOverlapStaff((prev) => {
+      if (prev.length !== 2) {
+        return prev;
+      }
+      return [prev[1], prev[0]];
+    });
+  };
+
+  const handleAddOverlapStaff = () => {
+    setSelectedOverlapStaff((prev) => {
+      const nextAvailable = STAFF_NAMES.find((name) => !prev.includes(name));
+      if (!nextAvailable) {
+        return prev;
+      }
+      return [...prev, nextAvailable];
+    });
+  };
+
+  const handleRemoveOverlapStaff = (index: number) => {
+    setSelectedOverlapStaff((prev) => {
+      if (prev.length <= 2) {
+        return prev;
+      }
+      return prev.filter((_, i) => i !== index);
+    });
   };
 
   return (
@@ -78,11 +109,11 @@ export default function App() {
 
         {activeView === 'overlap' && (
           <OverlapCheckerView
-            firstStaffName={firstStaff}
-            secondStaffName={secondStaff}
-            onChangeFirstStaff={setFirstStaff}
-            onChangeSecondStaff={setSecondStaff}
-            onSwapStaff={handleSwapStaff}
+            selectedStaffNames={selectedOverlapStaff}
+            onChangeStaff={handleChangeOverlapStaff}
+            onAddStaff={handleAddOverlapStaff}
+            onRemoveStaff={handleRemoveOverlapStaff}
+            onSwapStaff={handleSwapOverlapStaff}
           />
         )}
       </main>

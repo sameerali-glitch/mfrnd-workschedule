@@ -183,8 +183,15 @@ export function getSharedOfficeDays(
   first: StaffSchedule,
   second: StaffSchedule,
 ): Weekday[] {
-  return WEEKDAYS.filter(
-    (day) => first.days[day] === 'OFFICE' && second.days[day] === 'OFFICE',
+  return getCommonOfficeDays([first, second]);
+}
+
+export function getCommonOfficeDays(members: StaffSchedule[]): Weekday[] {
+  if (members.length < 2) {
+    return [];
+  }
+  return WEEKDAYS.filter((day) =>
+    members.every((member) => member.days[day] === 'OFFICE'),
   );
 }
 
