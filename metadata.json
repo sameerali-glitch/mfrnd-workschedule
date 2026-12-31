@@ -1,0 +1,6 @@
+{
+  "name": "Team Duty Schedule",
+  "description": "Office duty, work from home, and off-day schedule lookup with two-staff office overlap checker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
