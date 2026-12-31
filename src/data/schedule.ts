@@ -69,18 +69,6 @@ export const TEAM_SCHEDULE: StaffSchedule[] = [
     },
   },
   {
-    name: 'Rohit',
-    days: {
-      Monday: 'OFFICE',
-      Tuesday: 'WFH',
-      Wednesday: 'OFFICE',
-      Thursday: 'WFH',
-      Friday: 'OFFICE',
-      Saturday: 'OFFICE',
-      Sunday: 'OFF',
-    },
-  },
-  {
     name: 'Jerry',
     days: {
       Monday: 'WFH',
@@ -162,18 +150,6 @@ export const TEAM_SCHEDULE: StaffSchedule[] = [
       Friday: 'OFFICE',
       Saturday: 'OFF',
       Sunday: 'WFH',
-    },
-  },
-  {
-    name: 'Farha',
-    days: {
-      Monday: 'OFFICE',
-      Tuesday: 'OFFICE',
-      Wednesday: 'WFH',
-      Thursday: 'WFH',
-      Friday: 'WFH',
-      Saturday: 'WFH',
-      Sunday: 'OFF',
     },
   },
   {
